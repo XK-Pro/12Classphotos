@@ -26,4 +26,13 @@ const PHOTOS = [
     people: "谢灏尧",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-153108-7630.jpg",
+    title: "最牛逼之照片",
+    date: "2026-12-27",
+    category: "初一",
+    people: "",
+    desc: ""
+  }
 ];
