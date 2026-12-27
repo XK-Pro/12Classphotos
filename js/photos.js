@@ -188,4 +188,13 @@ const PHOTOS = [
     people: "陈隽天",
     desc: "春游"
   }
+,
+  {
+    src: "photos/up-20261227-185548-7908.jpg",
+    title: "初一春游鬼屋照片",
+    date: "2026-12-27",
+    category: "初一",
+    people: "滚木",
+    desc: "初一春游鬼屋里的假鬼"
+  }
 ];
