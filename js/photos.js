@@ -107,4 +107,13 @@ const PHOTOS = [
     people: "庄树庸",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-181449-6391.jpg",
+    title: "智人语录其中一页",
+    date: "2026-12-27",
+    category: "其他",
+    people: "",
+    desc: "全世界智人 联合起来！"
+  }
 ];
