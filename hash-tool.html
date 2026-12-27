@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>密码哈希生成器 · 青春纪念册</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5ecd7;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", serif;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.box {
+  background: #fffdf4;
+  border: 1px solid #e7dabd;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(75,58,38,.22);
+  padding: 30px 24px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+h1 { color: #4b3a26; letter-spacing: 6px; font-size: 24px; margin: 0 0 8px; }
+p { color: #8a5a2f; font-size: 14px; line-height: 1.7; margin: 8px 0; }
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 16px;
+  border: 1px dashed #8a5a2f;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  color: #4b3a26;
+  background: #fff;
+}
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #8a5a2f;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 4px;
+  cursor: pointer;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  height: 84px;
+  resize: none;
+  border: 1px dashed #8a5a2f;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+  color: #4b3a26;
+  background: #faf5e8;
+  outline: none;
+}
+.tip { color: #9a8560; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>密码哈希生成器</h1>
+  <p>输入你想设置的网站密码，点「生成哈希」，把下面出现的 64 位字符复制到 js/password.js 的 PASSWORD_HASH 里。</p>
+  <input type="text" id="pw" placeholder="输入密码（中文、英文、数字都行）">
+  <button id="gen">生成哈希</button>
+  <textarea id="out" readonly placeholder="生成的 64 位哈希会显示在这里"></textarea>
+  <button id="copy" style="background:#a63a2b;">复制哈希</button>
+  <p class="tip">计算完全在你自己的设备上完成，密码不会发送到任何地方。</p>
+</div>
+<script>
+function sha256(str) {
+  function rr(v, n) { return (v >>> n) | (v << (32 - n)); }
+  var utf8 = unescape(encodeURIComponent(str));
+  var bytes = [];
+  for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+           0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  function isPrime(n) {
+    for (var i = 2; i * i <= n; i++) if (n % i === 0) return false;
+    return true;
+  }
+  var primes = [];
+  for (var n = 2; primes.length < 64; n++) if (isPrime(n)) primes.push(n);
+  var K = [];
+  for (var i = 0; i < 64; i++) {
+    K[i] = (Math.pow(2, 32) * (Math.pow(primes[i], 1 / 3) % 1)) | 0;
+  }
+  var bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  var high = Math.floor(bitLen / 0x100000000);
+  var low = bitLen >>> 0;
+  for (var i = 24; i >= 0; i -= 8) bytes.push((high >>> i) & 0xff);
+  for (var i = 24; i >= 0; i -= 8) bytes.push((low >>> i) & 0xff);
+  for (var b = 0; b < bytes.length; b += 64) {
+    var w = new Array(64);
+    for (var i = 0; i < 16; i++) {
+      w[i] = (bytes[b + i * 4] << 24) | (bytes[b + i * 4 + 1] << 16) | (bytes[b + i * 4 + 2] << 8) | bytes[b + i * 4 + 3];
+    }
+    for (var i = 16; i < 64; i++) {
+      var s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      var s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    var a = H[0], b2 = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (var i = 0; i < 64; i++) {
+      var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+      var ch = (e & f) ^ (~e & g);
+      var temp1 = (h + S1 + ch + K[i] + w[i]) | 0;
+      var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+      var maj = (a & b2) ^ (a & c) ^ (b2 & c);
+      var temp2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + temp1) | 0;
+      d = c; c = b2; b2 = a; a = (temp1 + temp2) | 0;
+    }
+    H[0] = (H[0] + a) | 0;
+    H[1] = (H[1] + b2) | 0;
+    H[2] = (H[2] + c) | 0;
+    H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0;
+    H[5] = (H[5] + f) | 0;
+    H[6] = (H[6] + g) | 0;
+    H[7] = (H[7] + h) | 0;
+  }
+  var hex = "";
+  for (var i = 0; i < 8; i++) {
+    var v = (H[i] >>> 0).toString(16);
+    while (v.length < 8) v = "0" + v;
+    hex += v;
+  }
+  return hex;
+}
+
+var pw = document.getElementById("pw");
+var out = document.getElementById("out");
+
+document.getElementById("gen").addEventListener("click", function () {
+  if (!pw.value) { out.value = "请先输入密码"; return; }
+  out.value = sha256(pw.value);
+});
+
+document.getElementById("copy").addEventListener("click", function () {
+  if (!out.value || out.value.length !== 64) { alert("先点「生成哈希」再复制"); return; }
+  out.select();
+  out.setSelectionRange(0, 99999); // 手机浏览器兼容
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  if (!ok && navigator.clipboard) {
+    navigator.clipboard.writeText(out.value).catch(function () {
+      alert("复制失败，请长按哈希文本手动复制");
+    });
+  } else if (!ok) {
+    alert("复制失败，请长按哈希文本手动复制");
+  }
+});
+</script>
+</body>
+</html>
