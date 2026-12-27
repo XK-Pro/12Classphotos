@@ -251,4 +251,13 @@ const PHOTOS = [
     people: "无人",
     desc: "天熙在林子楷家打翻了可乐"
   }
+,
+  {
+    src: "photos/up-20261227-203454-1997.jpg",
+    title: "不解释",
+    date: "2026-12-27",
+    category: "初二",
+    people: "薛贺桐,谢灏尧",
+    desc: "两个煞笔在林子楷床上转圈"
+  }
 ];
