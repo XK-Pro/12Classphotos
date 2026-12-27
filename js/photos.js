@@ -125,4 +125,13 @@ const PHOTOS = [
     people: "薛贺桐",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-181854-7486.jpg",
+    title: "12班中央领导视察市场价格",
+    date: "2026-12-27",
+    category: "初二",
+    people: "薛贺桐,陈天熙",
+    desc: "万象城觅食中查看价格"
+  }
 ];
