@@ -224,4 +224,13 @@ const PHOTOS = [
     people: "谢灏尧",
     desc: "灏尧生日"
   }
+,
+  {
+    src: "photos/up-20261227-203205-3148.jpg",
+    title: "林子楷帅照",
+    date: "2026-12-27",
+    category: "初三",
+    people: "林子楷",
+    desc: "周末偶遇林子楷"
+  }
 ];
