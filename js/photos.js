@@ -134,4 +134,13 @@ const PHOTOS = [
     people: "薛贺桐,陈天熙",
     desc: "万象城觅食中查看价格"
   }
+,
+  {
+    src: "photos/up-20261227-183937-8178.jpg",
+    title: "微信收藏夹",
+    date: "2026-12-27",
+    category: "活动",
+    people: "窑鸡",
+    desc: "从微信收藏夹翻到的"
+  }
 ];
