@@ -143,4 +143,13 @@ const PHOTOS = [
     people: "窑鸡",
     desc: "从微信收藏夹翻到的"
   }
+,
+  {
+    src: "photos/up-20261227-183959-1588.jpg",
+    title: "春游",
+    date: "2026-12-27",
+    category: "初一",
+    people: "",
+    desc: ""
+  }
 ];
