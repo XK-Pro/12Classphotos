@@ -354,3 +354,5 @@ body.locked { overflow: hidden; }
   box-shadow: 0 4px 14px rgba(75, 58, 38, .35);
   letter-spacing: 2px;
 }
+
+.visit-count { color: #9a8560; font-size: 12px; letter-spacing: 1px; opacity: .85; margin-top: 6px;}
