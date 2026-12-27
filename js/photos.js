@@ -35,4 +35,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-153222-2223.jpg",
+    title: "早期jy和尧鸡约会珍贵影像",
+    date: "2026-12-27",
+    category: "初一",
+    people: "",
+    desc: ""
+  }
 ];
