@@ -179,4 +179,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-185459-2222.jpg",
+    title: "陈隽天帅照",
+    date: "2026-12-27",
+    category: "初一",
+    people: "陈隽天",
+    desc: "春游"
+  }
 ];
