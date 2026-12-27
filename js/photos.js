@@ -10,11 +10,11 @@
 
 const PHOTOS = [
   {
-    src: "photos/example.jpg",
-    title: "示例照片",
-    date: "2026-09-01",
+    src: "photos/mmexport1798104237702.jpg",
+    title: "庄树庸 测试图片",
+    date: "2067-06-07",
     category: "初三",
-    people: "全班同学",
-    desc: "这张是示例：上传你自己的照片、添加记录后，记得把这一条删掉。"
+    people: "200元",
+    desc: "这张是测试,更多图片正在持续上传"
   }
 ];
