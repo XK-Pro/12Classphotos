@@ -260,4 +260,13 @@ const PHOTOS = [
     people: "薛贺桐,谢灏尧",
     desc: "两个煞笔在林子楷床上转圈"
   }
+,
+  {
+    src: "photos/up-20261227-214113-8628.jpg",
+    title: "你们K哥刷抖音刷到窑鸡",
+    date: "2026-12-27",
+    category: "初三",
+    people: "",
+    desc: "这我得学学看了"
+  }
 ];
