@@ -44,4 +44,13 @@ const PHOTOS = [
     people: "老霸道ht、两百块🌲庸",
     desc: "早期人类制作*吧"
   }
+,
+  {
+    src: "photos/up-20261227-160539-5140.jpg",
+    title: "无题",
+    date: "2026-12-27",
+    category: "初一",
+    people: "",
+    desc: "当时去中山公园拍特色作业，然后一群人从中山公园沿着海滨路走回家"
+  }
 ];
