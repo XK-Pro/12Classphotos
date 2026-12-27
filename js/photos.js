@@ -17,4 +17,13 @@ const PHOTOS = [
     people: "200元",
     desc: "这张是测试,更多图片正在持续上传"
   }
+,
+  {
+    src: "photos/up-20261227-150859-1022.jpg",
+    title: "周三化学实验晚托灏尧截图",
+    date: "2026-12-27",
+    category: "活动",
+    people: "谢灏尧",
+    desc: ""
+  }
 ];
