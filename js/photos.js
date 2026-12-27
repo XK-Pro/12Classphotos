@@ -206,4 +206,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-185718-3886.jpg",
+    title: "黄子国美照",
+    date: "2026-12-27",
+    category: "初一",
+    people: "黄子国",
+    desc: "黄子国刚刚从初一春游的冰雪世界出来眼镜起雾"
+  }
 ];
