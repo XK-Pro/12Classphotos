@@ -62,4 +62,13 @@ const PHOTOS = [
     people: "男生合照",
     desc: "校运会的男生合照 一堆人在串tx"
   }
+,
+  {
+    src: "photos/up-20261227-163919-9410.jpg",
+    title: "小猫庄树庸",
+    date: "2026-12-27",
+    category: "初二",
+    people: "庄树庸",
+    desc: "雷霆手机拍到的雷霆照片"
+  }
 ];
