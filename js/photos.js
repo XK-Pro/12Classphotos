@@ -233,4 +233,13 @@ const PHOTOS = [
     people: "林子楷",
     desc: "周末偶遇林子楷"
   }
+,
+  {
+    src: "photos/up-20261227-203256-3601.jpg",
+    title: "经典照片",
+    date: "2026-12-27",
+    category: "初二",
+    people: "庄树庸",
+    desc: ""
+  }
 ];
