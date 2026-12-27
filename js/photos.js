@@ -197,4 +197,13 @@ const PHOTOS = [
     people: "滚木",
     desc: "初一春游鬼屋里的假鬼"
   }
+,
+  {
+    src: "photos/up-20261227-185611-6109.jpg",
+    title: "成分复杂",
+    date: "2026-12-27",
+    category: "初一",
+    people: "",
+    desc: ""
+  }
 ];
