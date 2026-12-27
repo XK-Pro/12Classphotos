@@ -116,4 +116,13 @@ const PHOTOS = [
     people: "",
     desc: "全世界智人 联合起来！"
   }
+,
+  {
+    src: "photos/up-20261227-181519-4868.jpg",
+    title: "薛贺桐背影",
+    date: "2026-12-27",
+    category: "初二",
+    people: "薛贺桐",
+    desc: ""
+  }
 ];
