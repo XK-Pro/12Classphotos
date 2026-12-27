@@ -22,7 +22,7 @@ const PHOTOS = [
     src: "photos/up-20261227-150859-1022.jpg",
     title: "周三化学实验晚托灏尧截图",
     date: "2026-12-27",
-    category: "活动",
+    category: "初三",
     people: "谢灏尧",
     desc: ""
   }
