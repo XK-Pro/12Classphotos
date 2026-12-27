@@ -328,3 +328,13 @@ body.locked { overflow: hidden; }
   .lb-next { position: static; transform: none; order: 3; }
   #lbImg { max-height: 58vh; }
 }
+
+/* ========== 署名小字 ========== */
+.credit {
+  color: #9a8560;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  opacity: .85;
+  margin-top: 6px;
+}
