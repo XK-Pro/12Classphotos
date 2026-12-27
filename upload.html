@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上传照片 · 智人纪念馆</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5ecd7;
+  background-image:
+    radial-gradient(rgba(138, 90, 47, 0.06) 1px, transparent 1.5px),
+    radial-gradient(rgba(138, 90, 47, 0.05) 1px, transparent 1.5px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", "PingFang SC", serif;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
+}
+.box {
+  background: #fffdf4;
+  border: 1px solid #e7dabd;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(75,58,38,.22);
+  padding: 28px 20px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+h1 { color: #4b3a26; letter-spacing: 8px; font-size: 26px; margin: 0 0 6px; }
+.sub { color: #8a5a2f; font-size: 13px; line-height: 1.7; margin: 0 0 16px; }
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px dashed #8a5a2f;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  margin-top: 10px;
+  background: #fff;
+  color: #4b3a26;
+  outline: none;
+}
+textarea { height: 70px; resize: none; }
+.file-btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 1px solid #8a5a2f;
+  border-radius: 999px;
+  color: #8a5a2f;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+#preview {
+  margin-top: 12px;
+  max-width: 100%;
+  max-height: 220px;
+  border: 4px solid #fdf8ec;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(75,58,38,.25);
+}
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #8a5a2f;
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  letter-spacing: 5px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+.msg { font-size: 14px; min-height: 20px; margin: 10px 0 4px; line-height: 1.6; }
+.credit { color: #9a8560; font-size: 12px; line-height: 1.8; letter-spacing: 1px; opacity: .85; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>上传照片</h1>
+  <p class="sub">选一张照片，填几句说明，点上传。<br>一两分钟后主页就能看到啦。</p>
+
+  <label class="file-btn">
+    <input type="file" id="file" accept="image/*" hidden>
+    选择照片
+  </label>
+  <img id="preview" alt="" hidden>
+
+  <input type="text" id="title" placeholder="标题，如：校运会合照">
+  <select id="category">
+    <option>初一</option>
+    <option>初二</option>
+    <option>初三</option>
+    <option>活动</option>
+    <option>毕业</option>
+    <option>其他</option>
+  </select>
+  <input type="text" id="people" placeholder="照片里的人（可不填）">
+  <textarea id="desc" placeholder="这张照片背后的故事（可不填）"></textarea>
+
+  <button id="submit">上传到纪念册</button>
+  <p class="msg" id="msg"></p>
+  <p class="credit">Made By XKPro<br>感谢深度求索公司提供技术帮助</p>
+</div>
+<script>
+/* ========== 配置：把下面的令牌换成你自己创建的（必改） ========== */
+var OWNER = "XK-Pro";
+var REPO = "12Classphotos";
+var GH_TOKEN = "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";
+var API = "https://api.github.com";
+/* ================================================================== */
+
+var fileInput = document.getElementById("file");
+var preview = document.getElementById("preview");
+var titleInput = document.getElementById("title");
+var categorySel = document.getElementById("category");
+var peopleInput = document.getElementById("people");
+var descInput = document.getElementById("desc");
+var submitBtn = document.getElementById("submit");
+var msg = document.getElementById("msg");
+
+function showMsg(text, isErr) {
+  msg.textContent = text;
+  msg.style.color = isErr ? "#a63a2b" : "#4f7a3f";
+}
+
+fileInput.addEventListener("change", function () {
+  var f = fileInput.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function () { preview.src = reader.result; preview.hidden = false; };
+  reader.readAsDataURL(f);
+});
+
+/* 压缩：最长边 1280px，输出 JPEG，省空间、手机流量小 */
+function compressImage(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var maxSide = 1280;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.round(w * scale); h = Math.round(h * scale);
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.78).split(",")[1]);
+      };
+      img.onerror = function () {
+        reject(new Error("这个照片格式浏览器不支持（iPhone 的 HEIC 实况图请先在相册里转成 JPG）"));
+      };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { reject(new Error("读取文件失败，请重试")); };
+    reader.readAsDataURL(file);
+  });
+}
+
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+function newFileName() {
+  var d = new Date();
+  var stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" +
+              pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  return "photos/up-" + stamp + "-" + (Math.floor(Math.random() * 9000) + 1000) + ".jpg";
+}
+
+function callApi(method, path, body) {
+  return fetch(API + path, {
+    method: method,
+    headers: {
+      "Authorization": "Bearer " + GH_TOKEN,
+      "Accept": "application/vnd.github+json"
+    },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (resp) {
+    if (!resp.ok) {
+      var info = resp.status === 401 ? "令牌无效或已过期，让站长检查令牌"
+                : resp.status === 409 ? "冲突"
+                : "接口返回 " + resp.status;
+      return resp.json().then(function (j) {
+        throw new Error(info + (j && j.message ? "（" + j.message + "）" : ""));
+      }).catch(function () { throw new Error(info); });
+    }
+    return resp.json();
+  });
+}
+
+function b64ToText(b64) {
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function textToB64(text) {
+  return btoa(unescape(encodeURIComponent(text)));
+}
+
+function clean(s) {
+  return String(s || "").replace(/"/g, "'").replace(/\\/g, "").replace(/\n/g, " ").trim();
+}
+
+submitBtn.addEventListener("click", function () {
+  var file = fileInput.files[0];
+  if (!file) { showMsg("请先选择照片", true); return; }
+  if (GH_TOKEN.length < 20) { showMsg("令牌还没配置，让站长把令牌粘贴到 upload.html 里", true); return; }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "上传中…";
+  showMsg("正在压缩并上传…", false);
+
+  var path, entryTitle;
+  compressImage(file).then(function (content) {
+    path = newFileName();
+    entryTitle = clean(titleInput.value) || "无题";
+    // 第 1 步：把图片传进仓库
+    return callApi("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + path, {
+      message: "访客上传照片",
+      content: content
+    });
+  }).then(function () {
+    // 第 2 步：更新 photos.js（失败重试 3 次，防两人同时上传冲突）
+    var d = new Date();
+    var dateStr = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    var entry = "\n  {\n    src: \"" + path + "\",\n    title: \"" + entryTitle + "\",\n    date: \"" + dateStr + "\",\n    category: \"" + clean(categorySel.value) + "\",\n    people: \"" + clean(peopleInput.value) + "\",\n    desc: \"" + clean(descInput.value) + "\"\n  }";
+
+    var ok = false, lastErr = null;
+    var attempt = function (n) {
+      if (n >= 3) { lastErr = lastErr || new Error("更新照片列表失败，可能别人同时在传，让站长在 photos.js 里手动补一条"); throw lastErr; }
+      return callApi("GET", "/repos/" + OWNER + "/" + REPO + "/contents/js/photos.js").then(function (cur) {
+        var text = b64ToText(cur.content);
+        var stripped = text.replace(/\s+$/, "");
+        if (stripped.slice(-2) !== "];") throw new Error("photos.js 格式不符合预期");
+        var base = stripped.slice(0, -2);
+        var needComma = !base.replace(/\s+$/, "").endsWith("[");
+        var newText = base + (needComma ? "," : "") + entry + "\n];\n";
+        return callApi("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/js/photos.js", {
+          message: "访客上传照片：" + entryTitle,
+          content: textToB64(newText),
+          sha: cur.sha
+        });
+      }).then(function () { ok = true; }).catch(function (e) {
+        lastErr = e;
+        if (String(e.message).indexOf("冲突") !== -1) {
+          return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return attempt(n + 1); });
+        }
+        throw e;
+      });
+    };
+    return attempt(0);
+  }).then(function () {
+    showMsg("上传成功！约 1~2 分钟后刷新主页就能看到照片 🎉", false);
+    fileInput.value = "";
+    preview.hidden = true;
+    titleInput.value = "";
+    peopleInput.value = "";
+    descInput.value = "";
+  }).catch(function (e) {
+    showMsg("失败：" + e.message, true);
+  }).then(function () {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "上传到纪念册";
+  });
+});
+</script>
+</body>
+</html>
