@@ -215,4 +215,13 @@ const PHOTOS = [
     people: "黄子国",
     desc: "黄子国刚刚从初一春游的冰雪世界出来眼镜起雾"
   }
+,
+  {
+    src: "photos/up-20261227-203046-6084.jpg",
+    title: "意义不明的特写",
+    date: "2026-12-27",
+    category: "初二",
+    people: "谢灏尧",
+    desc: "灏尧生日"
+  }
 ];
