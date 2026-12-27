@@ -161,4 +161,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-184724-6908.jpg",
+    title: "窑鸡制作",
+    date: "2026-12-27",
+    category: "初三",
+    people: "",
+    desc: ""
+  }
 ];
