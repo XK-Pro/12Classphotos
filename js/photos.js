@@ -242,4 +242,13 @@ const PHOTOS = [
     people: "庄树庸",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-203345-9203.jpg",
+    title: "打翻的可乐",
+    date: "2026-12-27",
+    category: "初二",
+    people: "无人",
+    desc: "天熙在林子楷家打翻了可乐"
+  }
 ];
