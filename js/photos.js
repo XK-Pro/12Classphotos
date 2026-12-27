@@ -35,4 +35,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261227-155738-7295.jpg",
+    title: "今天制作鸡吧",
+    date: "2026-12-27",
+    category: "初二",
+    people: "老霸道ht、两百块🌲庸",
+    desc: "早期人类制作鸡吧"
+  }
 ];
