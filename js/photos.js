@@ -98,4 +98,13 @@ const PHOTOS = [
     people: "谢灏尧,余梓韩",
     desc: "初三开学第一天上午跟几个人来学习打扫卫生放学后拍的"
   }
+,
+  {
+    src: "photos/up-20261227-181353-3068.jpg",
+    title: "庄树庸最富有时期",
+    date: "2026-12-27",
+    category: "初二",
+    people: "庄树庸",
+    desc: ""
+  }
 ];
