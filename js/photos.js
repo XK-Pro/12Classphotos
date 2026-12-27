@@ -89,4 +89,13 @@ const PHOTOS = [
     people: "",
     desc: "尧洞里面吃尧鸡"
   }
+,
+  {
+    src: "photos/up-20261227-181102-7033.jpg",
+    title: "陈奕迅单车MV",
+    date: "2026-12-27",
+    category: "初三",
+    people: "谢灏尧,余梓韩",
+    desc: "初三开学第一天上午跟几个人来学习打扫卫生放学后拍的"
+  }
 ];
