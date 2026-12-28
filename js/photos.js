@@ -287,4 +287,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261228-121533-2395.jpg",
+    title: "张弛的右鞋",
+    date: "2026-12-28",
+    category: "初三",
+    people: "",
+    desc: ""
+  }
 ];
