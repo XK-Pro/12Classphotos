@@ -323,4 +323,13 @@ const PHOTOS = [
     people: "滚木",
     desc: "庄树庸的各种钥匙"
   }
+,
+  {
+    src: "photos/up-20261228-121831-6620.jpg",
+    title: "余梓韩的鞋",
+    date: "2026-12-28",
+    category: "初三",
+    people: "",
+    desc: ""
+  }
 ];
