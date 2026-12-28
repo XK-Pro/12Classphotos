@@ -341,4 +341,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261228-122013-8229.jpg",
+    title: "余梓韩的旧鞋",
+    date: "2026-12-28",
+    category: "初三",
+    people: "",
+    desc: ""
+  }
 ];
