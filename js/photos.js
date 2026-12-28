@@ -305,4 +305,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261228-121704-7154.jpg",
+    title: "庄树庸瘦长鬼影",
+    date: "2026-12-28",
+    category: "初三",
+    people: "庄树庸（应该",
+    desc: ""
+  }
 ];
