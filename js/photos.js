@@ -269,4 +269,13 @@ const PHOTOS = [
     people: "",
     desc: "这我得学学看了"
   }
+,
+  {
+    src: "photos/up-20261228-120259-5894.jpg",
+    title: "多媒体壁纸",
+    date: "2026-12-28",
+    category: "初三",
+    people: "",
+    desc: ""
+  }
 ];
