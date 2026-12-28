@@ -314,4 +314,13 @@ const PHOTOS = [
     people: "庄树庸（应该",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261228-121738-2877.jpg",
+    title: "庄树庸的钥匙",
+    date: "2026-12-28",
+    category: "初三",
+    people: "滚木",
+    desc: "庄树庸的各种钥匙"
+  }
 ];
