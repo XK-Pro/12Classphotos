@@ -395,4 +395,13 @@ const PHOTOS = [
     people: "庄树庸",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-204143-7561.jpg",
+    title: "可乐",
+    date: "2026-12-29",
+    category: "其他",
+    people: "谢灏尧,百事可乐",
+    desc: ""
+  }
 ];
