@@ -368,4 +368,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-203758-8187.jpg",
+    title: "神本無相",
+    date: "2026-12-29",
+    category: "初二",
+    people: "睡着的谢灏尧🤩",
+    desc: ""
+  }
 ];
