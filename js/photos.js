@@ -422,4 +422,13 @@ const PHOTOS = [
     people: "薛贺桐",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-204439-4554.jpg",
+    title: "口味王",
+    date: "2026-12-29",
+    category: "其他",
+    people: "谢灏尧",
+    desc: ""
+  }
 ];
