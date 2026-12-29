@@ -467,4 +467,13 @@ const PHOTOS = [
     people: "谢灏尧",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-211535-1295.jpg",
+    title: "滚木合照",
+    date: "2026-12-29",
+    category: "其他",
+    people: "皮革 ok药丸 tv",
+    desc: "不知道因为不是我拍的---云忠"
+  }
 ];
