@@ -440,4 +440,13 @@ const PHOTOS = [
     people: "谢灏尧",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-204620-6889.jpg",
+    title: "晚清牛肉面",
+    date: "2026-12-29",
+    category: "其他",
+    people: "谢灏尧",
+    desc: ""
+  }
 ];
