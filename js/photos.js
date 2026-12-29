@@ -377,4 +377,13 @@ const PHOTOS = [
     people: "睡着的谢灏尧🤩",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-203853-3838.jpg",
+    title: "无题",
+    date: "2026-12-29",
+    category: "初二",
+    people: "陈天熙,谢灏尧,薛贺桐,庄树庸",
+    desc: ""
+  }
 ];
