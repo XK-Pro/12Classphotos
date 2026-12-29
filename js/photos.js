@@ -404,4 +404,13 @@ const PHOTOS = [
     people: "谢灏尧,百事可乐",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261229-204306-1983.jpg",
+    title: "陈隽天自拍",
+    date: "2026-12-29",
+    category: "其他",
+    people: "陈隽天",
+    desc: ""
+  }
 ];
