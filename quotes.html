@@ -47,6 +47,7 @@
   <div class="search-box">
     <input type="text" id="qSearch" placeholder="按日期搜索，如 2026-12，也可搜人名/地点/内容">
   </div>
+  <div class="filter-box" id="personBox"></div>
   <p class="quote-count" id="quoteCount"></p>
 </div>
 
@@ -69,6 +70,8 @@
   var countEl = document.getElementById("quoteCount");
   var emptyEl = document.getElementById("quoteEmpty");
   var searchEl = document.getElementById("qSearch");
+  var personBox = document.getElementById("personBox");
+  var currentPerson = "全部";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -80,9 +83,29 @@
     return String(b.date || "").localeCompare(String(a.date || ""));
   });
 
+  /* 按人筛选：从语录数据里自动收集所有人名，生成按钮 */
+  function buildPersonChips() {
+    var persons = ["全部"].concat([...new Set(QUOTES.map(function (q) { return q.person; }).filter(Boolean))]);
+    personBox.innerHTML = "";
+    persons.forEach(function (p) {
+      var btn = document.createElement("button");
+      btn.className = "chip" + (p === "全部" ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", function () {
+        currentPerson = p;
+        personBox.querySelectorAll(".chip").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        render();
+      });
+      personBox.appendChild(btn);
+    });
+  }
+
   function render() {
     var kw = searchEl.value.trim().toLowerCase();
     var list = all.filter(function (q) {
+      if (currentPerson !== "全部" && q.person !== currentPerson) return false;
       if (!kw) return true;
       return [q.date, q.person, q.place, q.text].join(" ").toLowerCase().indexOf(kw) !== -1;
     });
@@ -103,6 +126,7 @@
   }
 
   searchEl.addEventListener("input", render);
+  buildPersonChips();
   render();
 })();
 </script>
