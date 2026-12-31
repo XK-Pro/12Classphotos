@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智人语录 · 尧洞纪念馆</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .quote-list { max-width: 720px; margin: 0 auto; padding: 8px 20px 110px; }
+  .quote-card {
+    background: var(--card);
+    border: 1px solid #e7dabd;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(75, 58, 38, .18);
+    padding: 16px 18px 12px;
+    margin: 16px 0;
+  }
+  .quote-text { font-size: 18px; line-height: 1.8; }
+  .quote-text::before { content: "「"; color: var(--brown); }
+  .quote-text::after { content: "」"; color: var(--brown); }
+  .quote-meta { text-align: right; color: var(--brown); font-size: 14px; margin-top: 8px; letter-spacing: 1px; }
+  .quote-count { text-align: center; color: #9a8560; font-size: 13px; margin-top: 4px; }
+  .back-link { display: block; text-align: center; margin: 4px 0 24px; color: var(--brown); font-size: 14px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- 密码锁：未解锁时覆盖全屏 -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-seal">密</div>
+    <h2 class="lock-title">智人语录</h2>
+    <p class="lock-sub">同学之间的小秘密，请输入密码</p>
+    <input type="password" id="pwInput" placeholder="输入密码" autocomplete="off">
+    <button id="pwBtn">进入语录墙</button>
+    <p class="lock-err" id="lockErr"></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <h1 class="site-title">智人语录</h1>
+  <p class="site-subtitle">—— 某一天 · 某一人 · 某一句话 ——</p>
+  <span class="seal">尧洞</span>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <input type="text" id="qSearch" placeholder="按日期搜索，如 2026-12，也可搜人名/地点/内容">
+  </div>
+  <p class="quote-count" id="quoteCount"></p>
+</div>
+
+<main class="quote-list" id="quoteList"></main>
+<p class="empty-tip" id="quoteEmpty" hidden>没有找到相关语录～</p>
+
+<a class="back-link" href="index.html">← 返回纪念册</a>
+
+<a class="upload-fab" href="quote-upload.html">＋ 上传语录</a>
+
+<footer class="site-footer">
+  <p class="credit">Made By XKPro<br>感谢深度求索公司提供技术帮助</p>
+</footer>
+
+<script src="js/quotes.js"></script>
+<script src="js/password.js"></script>
+<script>
+(function () {
+  var listEl = document.getElementById("quoteList");
+  var countEl = document.getElementById("quoteCount");
+  var emptyEl = document.getElementById("quoteEmpty");
+  var searchEl = document.getElementById("qSearch");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var all = QUOTES.slice().sort(function (a, b) {
+    return String(b.date || "").localeCompare(String(a.date || ""));
+  });
+
+  function render() {
+    var kw = searchEl.value.trim().toLowerCase();
+    var list = all.filter(function (q) {
+      if (!kw) return true;
+      return [q.date, q.person, q.place, q.text].join(" ").toLowerCase().indexOf(kw) !== -1;
+    });
+    listEl.innerHTML = "";
+    list.forEach(function (q) {
+      var meta = "—— " + esc(q.person || "佚名");
+      if (q.place) meta += " · " + esc(q.place);
+      meta += " · " + esc(q.date || "");
+      var card = document.createElement("div");
+      card.className = "quote-card";
+      card.innerHTML =
+        '<div class="quote-text">' + esc(q.text) + "</div>" +
+        '<div class="quote-meta">' + meta + "</div>";
+      listEl.appendChild(card);
+    });
+    countEl.textContent = "共 " + list.length + " 条语录";
+    emptyEl.hidden = list.length > 0;
+  }
+
+  searchEl.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
