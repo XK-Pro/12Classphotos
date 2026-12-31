@@ -467,4 +467,13 @@ const PHOTOS = [
     people: "皮革 ok药丸 tv",
     desc: "不知道因为不是我拍的---云忠"
   }
+,
+  {
+    src: "photos/up-20261231-121950-2918.jpg",
+    title: "张弛的右鞋",
+    date: "2026-12-31",
+    category: "其他",
+    people: "",
+    desc: ""
+  }
 ];
