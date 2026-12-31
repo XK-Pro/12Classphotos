@@ -14,4 +14,11 @@ const QUOTES = [
     place: "教室",
     text: "这是第一条示例语录。上传你自己的语录之后，记得把这一条删掉。"
   }
+,
+  {
+    date: "2027-01-01",
+    person: "test",
+    place: "test place",
+    text: "say sth"
+  }
 ];
