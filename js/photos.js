@@ -521,4 +521,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-195437-4697.jpg",
+    title: "惊鸿一瞥/.",
+    date: "2026-12-31",
+    category: "初三",
+    people: "yzh",
+    desc: ""
+  }
 ];
