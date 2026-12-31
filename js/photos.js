@@ -476,4 +476,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-122029-6563.jpg",
+    title: "元旦英语作业",
+    date: "2026-12-31",
+    category: "其他",
+    people: "",
+    desc: ""
+  }
 ];
