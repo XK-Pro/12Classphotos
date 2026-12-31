@@ -512,4 +512,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-183833-7758.jpg",
+    title: "无题",
+    date: "2026-12-31",
+    category: "初二",
+    people: "",
+    desc: ""
+  }
 ];
