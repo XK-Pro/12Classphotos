@@ -494,4 +494,13 @@ const PHOTOS = [
     people: "庄树庸",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-183729-4836.jpg",
+    title: "尧鸡",
+    date: "2026-12-31",
+    category: "其他",
+    people: "谢灏尧",
+    desc: ""
+  }
 ];
