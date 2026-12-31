@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上传语录 · 智人语录</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f5ecd7;
+  background-image:
+    radial-gradient(rgba(138, 90, 47, 0.06) 1px, transparent 1.5px),
+    radial-gradient(rgba(138, 90, 47, 0.05) 1px, transparent 1.5px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif SC", "PingFang SC", serif;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
+}
+.box {
+  background: #fffdf4;
+  border: 1px solid #e7dabd;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(75,58,38,.22);
+  padding: 28px 20px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+h1 { color: #4b3a26; letter-spacing: 8px; font-size: 26px; margin: 0 0 6px; }
+.sub { color: #8a5a2f; font-size: 13px; line-height: 1.7; margin: 0 0 16px; }
+input, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1px dashed #8a5a2f;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  margin-top: 10px;
+  background: #fff;
+  color: #4b3a26;
+  outline: none;
+}
+textarea { height: 90px; resize: none; }
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #8a5a2f;
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  letter-spacing: 5px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+.msg { font-size: 14px; min-height: 20px; margin: 10px 0 4px; line-height: 1.6; }
+.credit { color: #9a8560; font-size: 12px; line-height: 1.8; letter-spacing: 1px; opacity: .85; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>上传语录</h1>
+  <p class="sub">收录「某一天 · 某一人 · 某句话」。<br>上传后约 1 分钟，语录墙就能看到。</p>
+
+  <input type="date" id="qdate">
+  <input type="text" id="qperson" placeholder="是谁说的（如：张老师）">
+  <input type="text" id="qplace" placeholder="在哪说的（如：教室 / 操场，可不填）">
+  <textarea id="qtext" placeholder="他说了什么…"></textarea>
+
+  <button id="submit">上传语录</button>
+  <p class="msg" id="msg"></p>
+  <p class="credit">Made By XKPro<br>感谢深度求索公司提供技术帮助</p>
+</div>
+<script>
+/* ========== 配置 ========== */
+var OWNER = "XK-Pro";
+var REPO = "12Classphotos";
+var GH_TOKEN = "github_pat_11CNA7YYQ0hVsH0CbZ2v9T_kxhWESqlaIoJH7KGukNATPVd6MEwQjL" + "mjzp5zRZAdpkCQFX5W33S5p8nWDH";
+var API = "https://api.github.com";
+/* ======================== */
+
+var qdate = document.getElementById("qdate");
+var qperson = document.getElementById("qperson");
+var qplace = document.getElementById("qplace");
+var qtext = document.getElementById("qtext");
+var submitBtn = document.getElementById("submit");
+var msg = document.getElementById("msg");
+
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+(function () {
+  var d = new Date();
+  qdate.value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+})();
+
+function showMsg(t, err) {
+  msg.textContent = t;
+  msg.style.color = err ? "#a63a2b" : "#4f7a3f";
+}
+
+function clean(s) {
+  return String(s || "").replace(/"/g, "'").replace(/\\/g, "").replace(/\n/g, " ").trim();
+}
+
+function callApi(method, path, body) {
+  return fetch(API + path, {
+    method: method,
+    headers: { "Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json" },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (resp) {
+    if (resp.ok) return resp.json();
+    var info = resp.status === 401 ? "令牌无效或已过期，检查 GH_TOKEN 是否粘对"
+             : resp.status === 409 ? "冲突"
+             : "接口返回 " + resp.status;
+    return resp.text().then(function () { throw new Error(info); });
+  });
+}
+
+function b64ToText(b64) {
+  var bin = atob(b64);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+function textToB64(text) {
+  return btoa(unescape(encodeURIComponent(text)));
+}
+
+submitBtn.addEventListener("click", function () {
+  if (GH_TOKEN.length < 20) { showMsg("令牌还没配置：把 upload.html 里 GH_TOKEN 那一行复制过来", true); return; }
+  var person = clean(qperson.value);
+  var place = clean(qplace.value);
+  var content = clean(qtext.value);
+  if (!person) { showMsg("请写上是谁说的", true); return; }
+  if (!content) { showMsg("请写上语录内容", true); return; }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "上传中…";
+  showMsg("正在上传…", false);
+
+  var entry = "\n  {\n    date: \"" + clean(qdate.value) + "\",\n    person: \"" + person + "\",\n    place: \"" + place + "\",\n    text: \"" + content + "\"\n  }";
+
+  var attempt = function (n) {
+    if (n >= 3) throw new Error("更新语录列表失败，可能有人同时在传，稍后再试");
+    return callApi("GET", "/repos/" + OWNER + "/" + REPO + "/contents/js/quotes.js").then(function (cur) {
+      var src = b64ToText(cur.content);
+      var stripped = src.replace(/\s+$/, "");
+      if (stripped.slice(-2) !== "];") throw new Error("quotes.js 格式不符合预期");
+      var base = stripped.slice(0, -2);
+      var needComma = !base.replace(/\s+$/, "").endsWith("[");
+      var newText = base + (needComma ? "," : "") + entry + "\n];\n";
+      return callApi("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/js/quotes.js", {
+        message: "新增语录：" + person,
+        content: textToB64(newText),
+        sha: cur.sha
+      });
+    }).catch(function (e) {
+      if (String(e.message).indexOf("冲突") !== -1) {
+        return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return attempt(n + 1); });
+      }
+      throw e;
+    });
+  };
+
+  attempt(0).then(function () {
+    showMsg("上传成功！回语录墙刷新就能看到 🎉", false);
+    qperson.value = "";
+    qplace.value = "";
+    qtext.value = "";
+  }).catch(function (e) {
+    showMsg("失败：" + e.message, true);
+  }).then(function () {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "上传语录";
+  });
+});
+</script>
+</body>
+</html>
