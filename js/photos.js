@@ -485,4 +485,13 @@ const PHOTOS = [
     people: "",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-183706-9180.jpg",
+    title: "无题",
+    date: "2026-12-31",
+    category: "初二",
+    people: "庄树庸",
+    desc: ""
+  }
 ];
