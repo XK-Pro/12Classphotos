@@ -503,4 +503,13 @@ const PHOTOS = [
     people: "谢灏尧",
     desc: ""
   }
+,
+  {
+    src: "photos/up-20261231-183814-9759.jpg",
+    title: "ccb",
+    date: "2026-12-31",
+    category: "初二",
+    people: "",
+    desc: ""
+  }
 ];
