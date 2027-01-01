@@ -21,6 +21,33 @@
   .quote-meta { text-align: right; color: var(--brown); font-size: 14px; margin-top: 8px; letter-spacing: 1px; }
   .quote-count { text-align: center; color: #9a8560; font-size: 13px; margin-top: 4px; }
   .back-link { display: block; text-align: center; margin: 4px 0 24px; color: var(--brown); font-size: 14px; text-decoration: none; }
+
+  /* 搜索框样式（之前缺失的） */
+  #qSearch {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 16px;
+    border: 1px dashed var(--brown);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+  }
+  #qSearch:focus { border-style: solid; box-shadow: 0 0 0 3px rgba(138, 90, 47, .15); }
+
+  /* 人物下拉选择框 */
+  .person-select {
+    padding: 8px 18px;
+    border: 1px dashed var(--brown);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--brown);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+  }
 </style>
 </head>
 <body>
@@ -47,7 +74,7 @@
   <div class="search-box">
     <input type="text" id="qSearch" placeholder="按日期搜索，如 2026-12，也可搜人名/地点/内容">
   </div>
-  <div class="filter-box" id="personBox"></div>
+  <select id="personSelect" class="person-select" aria-label="按人物筛选"></select>
   <p class="quote-count" id="quoteCount"></p>
 </div>
 
@@ -70,7 +97,7 @@
   var countEl = document.getElementById("quoteCount");
   var emptyEl = document.getElementById("quoteEmpty");
   var searchEl = document.getElementById("qSearch");
-  var personBox = document.getElementById("personBox");
+  var personSelect = document.getElementById("personSelect");
   var currentPerson = "全部";
 
   function esc(s) {
@@ -83,24 +110,22 @@
     return String(b.date || "").localeCompare(String(a.date || ""));
   });
 
-  /* 按人筛选：从语录数据里自动收集所有人名，生成按钮 */
-  function buildPersonChips() {
+  /* 按人筛选：下拉框，自动收集所有人名 */
+  function buildPersonSelect() {
     var persons = ["全部"].concat([...new Set(QUOTES.map(function (q) { return q.person; }).filter(Boolean))]);
-    personBox.innerHTML = "";
+    personSelect.innerHTML = "";
     persons.forEach(function (p) {
-      var btn = document.createElement("button");
-      btn.className = "chip" + (p === "全部" ? " active" : "");
-      btn.textContent = p;
-      btn.addEventListener("click", function () {
-        currentPerson = p;
-        personBox.querySelectorAll(".chip").forEach(function (b) {
-          b.classList.toggle("active", b === btn);
-        });
-        render();
-      });
-      personBox.appendChild(btn);
+      var opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = (p === "全部") ? "全部人物" : p;
+      personSelect.appendChild(opt);
     });
   }
+
+  personSelect.addEventListener("change", function () {
+    currentPerson = personSelect.value;
+    render();
+  });
 
   function render() {
     var kw = searchEl.value.trim().toLowerCase();
@@ -126,7 +151,7 @@
   }
 
   searchEl.addEventListener("input", render);
-  buildPersonChips();
+  buildPersonSelect();
   render();
 })();
 </script>
